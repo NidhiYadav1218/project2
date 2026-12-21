@@ -1,0 +1,183 @@
+/* ============================================================
+   Girl-themed Login / Register pages
+   Separate from the dark purple theme used on every other page.
+   ============================================================ */
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+html, body {
+    height:100%;
+    width:100%;
+    overflow:hidden;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('../images/sbg.jpeg') no-repeat center center;
+    background-size: cover;
+}
+
+.main-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stage {
+    position: relative;
+    width: 850px;
+    max-width: 95%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 30px;
+}
+
+.girl-wrap {
+    position: absolute;
+    left: 33px;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    z-index: 10;
+}
+
+.girl-image {
+    height: 90%;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    animation: floatGirl 3s ease-in-out infinite;
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,0.15));
+}
+@keyframes floatGirl {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.login-card {
+    width: 480px;
+    max-width: 100%;
+    margin-left: 140px;
+    padding: 40px 45px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    box-shadow: 0 25px 60px rgba(120, 90, 180, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.login-card h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2b1852;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #8a86a3;
+    font-size: 14px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.input-box {
+    width: 100%;
+    height: 54px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(120, 90, 180, 0.08);
+    transition: 0.25s;
+}
+.input-box:focus-within { box-shadow: 0 6px 18px rgba(150, 110, 255, 0.25); }
+.input-box input { width: 100%; border: none; outline: none; background: transparent; font-size: 14.5px; color: #444; }
+.input-box input::placeholder { color: #9b98ab; }
+
+.field-label { display:block; font-size:13px; font-weight:600; color:#5c5580; margin-bottom:8px; }
+.field-hint { font-size:12px; color:#9b98ab; margin:-8px 0 14px 4px; }
+
+.register-btn {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7b5cff, #c07dff);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 12px 25px rgba(150, 100, 255, 0.35);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    text-decoration: none;
+}
+.register-btn:hover { transform: translateY(-3px); }
+
+.login-text { text-align: center; margin-top: 18px; color: #8a86a3; font-size: 14px; }
+.login-text a { color: #9b6dff; text-decoration: underline; font-weight: 600; }
+
+.message { padding: 12px 14px; margin-bottom: 16px; border-radius: 12px; text-align: center; font-weight: 600; font-size: 14px; }
+.success { background: #d9f2e3; color: #1f7a4d; }
+.error { background: #fbdcdf; color: #96222f; }
+
+.demo-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: rgba(123, 92, 255, 0.08);
+    border: 1px dashed rgba(123, 92, 255, 0.35);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: #5c4b99;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.otp-inputs { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; }
+.otp-inputs input {
+    width: 46px; height: 56px; text-align: center; font-size: 1.4rem; font-weight: 700;
+    background: rgba(255, 255, 255, 0.85); border: none; border-radius: 14px; color: #2b1852;
+    outline: none; box-shadow: 0 6px 16px rgba(120, 90, 180, 0.08); transition: 0.25s;
+}
+.otp-inputs input:focus { box-shadow: 0 6px 18px rgba(150, 110, 255, 0.3); }
+
+@media (max-width: 850px) {
+    .stage { height: auto; padding: 20px; }
+    .girl-wrap { display: none; }
+    .login-card { width: 100%; margin-left: 0; padding: 30px 25px; }
+    .otp-inputs input { width: 40px; height: 50px; }
+}
+
+/* ===== Black theme (default, same as the rest of the site). White theme = html[data-theme="light"] = the bright look above ===== */
+html:not([data-theme="light"]) body {
+    background: linear-gradient(rgba(8,5,22,.80), rgba(8,5,22,.80)), url('../images/sbg.jpeg') no-repeat center center;
+    background-size: cover;
+}
+html:not([data-theme="light"]) .login-card { background: rgba(22,15,44,.62); border-color: rgba(255,255,255,.12); box-shadow: 0 25px 60px rgba(0,0,0,.5); }
+html:not([data-theme="light"]) .login-card h1 { color: #ffffff; }
+html:not([data-theme="light"]) .subtitle,
+html:not([data-theme="light"]) .login-text,
+html:not([data-theme="light"]) .field-hint { color: #b6aed0; }
+html:not([data-theme="light"]) .login-text a { color: #c4b5fd; }
+html:not([data-theme="light"]) .field-label { color: #d6cfee; }
+html:not([data-theme="light"]) .input-box { background: rgba(255,255,255,.09); box-shadow: none; }
+html:not([data-theme="light"]) .input-box input { color: #ffffff; }
+html:not([data-theme="light"]) .input-box input::placeholder { color: #9188ad; }
+html:not([data-theme="light"]) .demo-note { color: #d8ccff; background: rgba(123,92,255,.14); }
+html:not([data-theme="light"]) .otp-inputs input { background: rgba(255,255,255,.09); color: #ffffff; box-shadow: none; }
+html:not([data-theme="light"]) .success { background: rgba(16,185,129,.18); color: #6ee7b7; }
+html:not([data-theme="light"]) .error { background: rgba(239,68,68,.18); color: #fca5a5; }

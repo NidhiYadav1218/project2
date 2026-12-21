@@ -1,0 +1,8 @@
+# Smart Menu — keep private files private (Apache / XAMPP)
+Options -Indexes
+<FilesMatch "\.(sql|log|bak|md|zip)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(sw\.js|manifest\.php)$">
+    Require all granted
+</FilesMatch>
